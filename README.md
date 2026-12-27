@@ -61,9 +61,29 @@ python -m day05.demo_02_search
 python -m day05.demo_03_rag_qa
 python -m day05.demo_04_rag_chat
 python -m day06.test_chroma_basic
-python -m day06.test_chroma_basic
 python -m day06.test_rag_full
 python -m unittest discover -s tests -v
 ```
 
-两次运行基础练习可观察写入 3 条、删除后剩 2 条、重新启动时仍保留 2 条。完整练习用原始资料的临时副本对照全量重建和增量更新，检验从 87 到 89 条、再次同步新增 0 条，并检查两个新问题与原有问题。若自行改动了默认知识库数量，请同步调整演示中的基准断言。
+基础练习会自动启动两个独立进程，可观察写入 3 条、删除后剩 2 条、重新启动时仍保留 2 条。完整练习用原始资料的临时副本对照全量重建和增量更新，检验从 87 到 89 条、再次同步新增 0 条，并检查两个新问题与原有问题。若自行改动了默认知识库数量，请同步调整演示中的基准断言。
+
+## Day06 三个练习的前后测试截图
+
+| 练习 | 运行结果 | 测试入口 |
+| --- | --- | --- |
+| [1. Chroma 基础增删查](提交材料/Day06_练习截图/01_Chroma基础增删查.png) | 写入 3 条，查询前两条时退货政策排第一。删除一条后剩 2 条，新进程读取的 ID 和原文均一致。 | [test_chroma_basic.py](app/test_chroma_basic.py) |
+| [2. VectorStore 返回 metadata](提交材料/Day06_练习截图/02_VectorStore返回metadata.png) | 同一问题检索两次，比较讲义旧接口与当前接口。两条结果都带有 `source=knowledge_base` 和 `type=faq`，缺少元数据时返回空字典。 | [test_rag_full.py](app/test_rag_full.py) |
+| [3. 知识库增量更新](提交材料/Day06_练习截图/03_知识库增量更新.png) | 87 条增加到 89 条。电子保修卡、旧机回收和原来的查询订单问题都在第 1 条命中。再次同步未修改的文档时写入 0 条。 | [test_rag_full.py](app/test_rag_full.py) |
+
+准备好 Python 环境和本地 BGE 模型后，在根目录运行以下命令。前三行可以独立执行，最后一行打开可交互的测试页。
+
+```powershell
+python -m app.test_chroma_basic
+python -m app.test_rag_full --case metadata
+python -m app.test_rag_full --case update
+python -m streamlit run app/checks.py --server.port 8526
+```
+
+在 [本地练习页](http://127.0.0.1:8526) 选择练习并点“运行测试”。页面显示本次子进程的标准输出，可切换前后对照或单独查看一个阶段。测试会重置 `chroma_db_test` 下的指定练习集合。请勿在这些集合中保存其他数据。
+
+第三项在临时目录 `knowledge_base/faq.txt` 中复现新增前后的文件。它先按讲义清空练习集合、重新读入文件并写入全部文档，再用独立集合测试只写入变动的 2 条。原始 [FAQ](知识库/faq.txt) 保留两条新增问答，正式客服库 `chroma_db` 不参与练习。
