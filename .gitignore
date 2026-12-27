@@ -1,0 +1,16 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.log
+*.sqlite*
+.idea/
+.vscode/
+.runtime/
+chroma_db*/
+*.bundle
+*.zip
+.streamlit/secrets.toml
+提交材料/仓库地址.txt

@@ -1,0 +1,31 @@
+# 接口、界面、配置和本地 HTTP 客户端
+fastapi==0.115.14
+uvicorn==0.34.3
+pydantic==2.14.4
+streamlit==1.69.0
+python-dotenv==1.2.4
+httpx==0.28.1
+
+# 检索、对话与 DeepSeek 适配
+chromadb==1.5.9
+chroma-hnswlib==0.7.5
+langchain==1.7.1
+langchain-core==1.9.6
+langchain-openai==1.8.11
+
+# Windows 演示环境已验证的兼容版本
+openai==2.54.0
+tiktoken==0.14.0
+numpy==1.26.4
+pandas==2.3.3
+python-dateutil==2.9.0.post0
+pyarrow==18.1.0
+
+# 本地中文向量和文件读取
+onnxruntime==1.32.0
+tokenizers==1.0.0
+python-docx==1.2.0
+pypdf==6.9.1
+lxml==6.2.1
+
+email-validator==2.4.0
